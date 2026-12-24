@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive card animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=block">
+<link rel="stylesheet" href="src/card.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <video class="background" src="assets/background-loop.mp4" muted loop playsinline preload="auto"></video>
+  <div class="dim width" id="dim-width" aria-hidden="true"><b></b></div>
+  <div class="dim height" id="dim-height" aria-hidden="true"><b></b></div>
+
+  <article class="card" id="card">
+    <img class="star" data-el="starLeft" src="assets/star-left.png" alt="">
+    <img class="star" data-el="starRight" src="assets/star-right.png" alt="">
+    <div class="header" data-el="header"><img data-el="art" src="assets/header.png" alt=""></div>
+    <div class="avatar" data-el="avatar"><img src="assets/avatar.png" alt="Santa Claus wearing sunglasses"></div>
+    <h1 class="name" data-el="name">Santa Claus</h1>
+    <p class="role" data-el="role">Toymaker &amp; Gift Deliverer</p>
+
+    <section class="row" data-el="about">
+      <h2>About</h2><p>Leads the elves and delivers gifts on Christmas Eve.</p><hr>
+    </section>
+    <section class="row" data-el="skills">
+      <h2>Skills</h2><p><span>Toymaking</span><span>Sleigh flying</span><span>Gift wrapping</span><span>Logistics</span></p><hr>
+    </section>
+    <section class="row" data-el="location">
+      <h2>Location</h2><p>North Pole</p>
+    </section>
+
+    <button class="write" data-el="write" type="button"><span>Write to Santa</span></button>
+    <button class="more" data-el="more" type="button" aria-label="More options"><i></i><i></i><i></i></button>
+  </article>
+</div>
+<script src="src/timeline.js"></script>
+<script src="src/player.js"></script>
+</body>
+</html>

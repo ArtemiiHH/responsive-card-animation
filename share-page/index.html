@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Responsive card animation</title>
+<meta name="claude:search" content="A video player page for a responsive card animation: a Santa profile card resizing through three layouts over a glowing red background. Watch it in full quality and download the MP4. Dark, full-screen, minimal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#0c0504;color:#fff;font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;display:grid;place-items:center;padding:16px 16px 0}
+video{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 110px);aspect-ratio:240/191;border-radius:12px;background:#1a0a07}
+footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;padding:16px}
+p{margin:0;color:#d9c9c4}
+button{font:600 16px/1 system-ui,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:#fff;color:#000;cursor:pointer}
+button:focus-visible{outline:3px solid #ff7a3d;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main><video id="video" controls loop muted playsinline aria-label="Card resizing through three layouts"></video></main>
+<footer><p id="status" role="status">Loading the video…</p><button id="save" hidden>Download MP4</button></footer>
+<script>
+{
+  // The MP4 is stored as two byte-for-byte halves because one file may be at most 32 MB.
+  const parts = ['video/part-1.mp4', 'video/part-2.bin'], TOTAL = 42685243;
+  const video = document.getElementById('video'), status = document.getElementById('status'), save = document.getElementById('save');
+  const got = [0, 0];
+  const load = async (url, i) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(url + ' ' + r.status);
+    const reader = r.body.getReader(), chunks = [];
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got[i] += value.length;
+      status.textContent = `Loading the video… ${Math.round((got[0] + got[1]) / TOTAL * 100)}%`;
+    }
+    return new Blob(chunks);
+  };
+  (async () => {
+    try {
+      const file = new Blob(await Promise.all(parts.map(load)), { type: 'video/mp4' });
+      if (file.size !== TOTAL) throw new Error('incomplete');
+      const about = `2880 × 2292, 60 fps, ${(TOTAL / 1048576).toFixed(0)} MB`;
+      video.src = URL.createObjectURL(file);
+      status.textContent = about;
+      video.play().catch(() => {});
+      const downloads = window.claude && await window.claude.use('downloads');
+      if (!downloads) return;
+      save.hidden = false;
+      save.addEventListener('click', async () => {
+        try {
+          await downloads.save({ filename: 'responsive-card-animation.mp4', data: file });
+          status.textContent = about;
+        } catch (e) {
+          status.textContent = e.code === 'declined' ? about : 'This view could not save the file. Open the page in a browser on a computer and try again.';
+        }
+      });
+    } catch (e) {
+      status.textContent = 'The video did not finish loading. Reload the page to try again.';
+    }
+  })();
+}
+</script>
+</body>
+</html>

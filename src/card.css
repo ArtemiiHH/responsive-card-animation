@@ -1,0 +1,65 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0504; }
+html.render, html.render body { background: transparent; }
+
+.stage {
+  position: absolute; left: 50%; top: 50%; width: 960px; height: 764px; overflow: hidden;
+  transform: translate(-50%, -50%);
+  font-family: 'Inter', system-ui, sans-serif; font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.render .stage { left: 0; top: 0; transform: none; }
+.background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.render .background { display: none; }
+
+/* Blueprint dimension lines: a thin line, a tick at each end, the live size in the middle. */
+.dim { position: absolute; left: 0; top: 0; color: #fff; filter: drop-shadow(0 0 1px rgba(0, 0, 0, .75)) drop-shadow(0 0 3px rgba(0, 0, 0, .5)); }
+.dim::before { content: ''; position: absolute; background: currentColor; }
+.dim.width { height: 13px; border: solid currentColor; border-width: 0 1px; }
+.dim.width::before { left: 0; right: 0; top: 6px; height: 1px; }
+.dim.height { width: 13px; border: solid currentColor; border-width: 1px 0; }
+.dim.height::before { top: 0; bottom: 0; left: 6px; width: 1px; }
+.dim b { position: absolute; padding: 4px 7px; border-radius: 4px; background: #fff; color: #000;
+  font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dim.width b { left: 50%; bottom: 13px; transform: translateX(-50%); }
+.dim.height b { top: 50%; left: 24px; transform: translate(-50%, -50%) rotate(90deg); }
+
+.card {
+  position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 15px; background: #fefefe;
+}
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #f0eff0; }
+.card > *, .header img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+.star { mix-blend-mode: multiply; }
+.star[data-el='starLeft'] { width: 312px; height: 278px; }
+.star[data-el='starRight'] { width: 186px; height: 180px; }
+
+.header { overflow: hidden; border-radius: 13px; }
+.header img { width: 452px; height: 182px; }
+.avatar { width: 110px; height: 110px; clip-path: circle(54px at 54.5px 55px); }
+.avatar img { display: block; width: 100%; height: 100%; }
+
+/* Text is placed by its baseline, so it lands where it does in the designs. */
+.name, .role, .row h2, .row p { line-height: 0; margin-top: -.3635em; white-space: nowrap; }
+.name { font-size: 24px; font-weight: 500; letter-spacing: -.0415em; color: #151515; }
+.role { font-size: 16px; font-weight: 400; letter-spacing: -.023em; color: #767676; }
+.row { width: 284px; height: 34px; }
+.row h2, .row p, .row hr { position: absolute; left: 0; }
+.row h2 { top: 0; font-size: 12px; font-weight: 400; letter-spacing: -.022em; color: #767676; }
+.row p { top: 18px; font-size: 12px; font-weight: 400; letter-spacing: -.0255em; color: #222; }
+[data-el='about'] p { letter-spacing: -.051em; }
+.row span { position: absolute; left: 0; }
+.row span:nth-child(2) { left: 69px; }
+.row span:nth-child(3) { left: 145px; }
+.row span:nth-child(4) { left: 229px; }
+.row hr { top: 34px; width: 284px; height: 1px; border: 0; background: #dfdfdf; }
+
+button { font: inherit; border: 0; }
+.write {
+  height: 40px; border-radius: 4px; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -.021em;
+  background: linear-gradient(#d4665f 0, #c5342a 3px, #bf2018 25%, #b81510 42%, #b61410 60%, #ae130e 80%, #a0100d 92%, #870b0b 100%);
+}
+.write span { position: absolute; left: 0; right: 0; top: 20px; line-height: 0; text-align: center; white-space: nowrap; }
+.more { width: 41px; height: 41px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px #bfbfbf; }
+.more i { position: absolute; left: 18.75px; width: 3.5px; height: 3.5px; border-radius: 50%; background: #767676; }
+.more i:nth-child(1) { top: 12.75px; } .more i:nth-child(2) { top: 18.75px; } .more i:nth-child(3) { top: 24.75px; }
